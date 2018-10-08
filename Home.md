@@ -9,7 +9,7 @@ The first thing you have to ensure is that your MSSQL server is proper configure
 
 With MS JDBC driver version 6.2 there comes a different behaviour regarding JAAS. See [here](https://docs.microsoft.com/en-gb/sql/connect/jdbc/using-kerberos-integrated-authentication-to-connect-to-sql-server?view=sql-server-2017):
 
-
+![Change in MS JDBC Driver Version 6.2](/tmp/jdbcV6_2_Change.png)
 
 # Authenticate completely via Java
 
