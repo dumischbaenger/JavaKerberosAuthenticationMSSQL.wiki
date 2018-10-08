@@ -27,5 +27,7 @@ Security.setProperty("auth.login.defaultCallbackHandler", "de.dumischbaenger.ker
 Security.setProperty("login.configuration.provider", "de.dumischbaenger.kerberos.KerberosConfig");
 ```
 
+As you can see in the log files JAAS uses both `KerberosCallBackHandler` and `KerberosConfig`. The configuration name is _"SQLJDBCDriver"_.
+
 ## MS JDBC 7
 
