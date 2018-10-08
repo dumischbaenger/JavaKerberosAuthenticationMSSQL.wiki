@@ -9,7 +9,7 @@ The first thing you have to ensure is that your MSSQL server is proper configure
 
 With MS JDBC driver version 6.2 there comes a different behaviour regarding JAAS. See [here](https://docs.microsoft.com/en-gb/sql/connect/jdbc/using-kerberos-integrated-authentication-to-connect-to-sql-server?view=sql-server-2017):
 
-[[images/jdbcV6_2_Change.png]]
+> [[images/jdbcV6_2_Change.png]]
 
 
 # Authenticate completely via Java
@@ -29,5 +29,16 @@ Security.setProperty("login.configuration.provider", "de.dumischbaenger.kerberos
 
 As you can see in the log files JAAS uses both `KerberosCallBackHandler` and `KerberosConfig`. The configuration name is _"SQLJDBCDriver"_.
 
+```
+2018-10-08 12:59:54:720 +0200 [main] INFO KerberosConfig - AppConfigurationEntry with name SQLJDBCDriver gets used
+2018-10-08 12:59:54:723 +0200 [main] INFO KerberosConfig - AppConfigurationEntry with name SQLJDBCDriver gets used
+2018-10-08 12:59:54:727 +0200 [main] INFO KerberosCallBackHandler - NameCallback
+2018-10-08 12:59:54:729 +0200 [main] INFO KerberosCallBackHandler - PasswordCallback
+```
+
 ## MS JDBC 7
+
+MS JDBC driver version 7 behaves slightly different. You can add the user principal name and password to the connect string directly so the `KerberosCallBackHandler` class is not used any more. If you check the logs there is no message of `KerberosCallBackHandler`.
+
+
 
