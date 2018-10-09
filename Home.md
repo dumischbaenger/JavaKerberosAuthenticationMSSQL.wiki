@@ -53,6 +53,7 @@ As you can see the JDBC driver uses the configuration name _JavaKerberos_ from t
 ### Add your realm to krb5.conf
 
 
+
 ```
 # Other applications require this directory to perform krb5 configuration.
 includedir /etc/krb5.conf.d/
