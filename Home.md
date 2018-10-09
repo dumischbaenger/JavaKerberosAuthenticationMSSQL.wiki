@@ -40,5 +40,9 @@ As you can see in the log files JAAS uses both `KerberosCallBackHandler` and `Ke
 
 MS JDBC driver version 7 behaves slightly different. You can add the _user name_ and _password_ and _JaasConfigurationName_ to the connect string directly so the `KerberosCallBackHandler` class is not used any more. If you check the logs there is no message of `KerberosCallBackHandler`.
 
+```
+2018-10-09 07:10:59:736 +0200 [main] INFO KerberosConfig - AppConfigurationEntry with name JavaKerberos gets used
+```
 
+As you can see the JDBC driver uses the configuration name _JavaKerberos_ from the connect string.
 
