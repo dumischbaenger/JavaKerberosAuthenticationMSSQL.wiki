@@ -3,7 +3,14 @@ JavaKerberosAuthenticationMSSQL is a sample app that demonstrates how to connect
 
 # Prerequisites
 
+## MS SQLServer
 The first thing you have to ensure is that your MSSQL server is proper configured. In my case our data centre service missed to add the _"validated write to service principal name"_ entitlement. So the server was not able to authenticate via Kerberos at all. See [this](https://mssqlwiki.com/2013/12/09/sql-server-connectivity-kerberos-authentication-and-sql-server-spn-service-principal-name-for-sql-server/) wiki for some common mistakes.
+
+## Java
+
+Install the JCE Unlimited Strength Jurisdiction Policy Files in your Java directory. This is necessary to use stronger Kerberos encryption types. In my case AD offered me _aes256-cts-hmac-sha1-96_ that was not compatible with Java 8 without this Java add-on.
+
+If you just want to *test* something you can perhabs use a historical encryption type like _RC4-HMAC_. 
 
 # Driver versions
 
@@ -102,13 +109,58 @@ Now - given everything is correctly configured - you can get your ticket with ki
 kinit mylogon@MYDOMAIN.LOCAL
 ```
 
-List your ticket with `klist`:
+List your ticket with `klist -e`:
 
 ```
 Ticket cache: FILE:/tmp/myticket
 Default principal: mylogon@MYDOMAIN.LOCAL
 
 Valid starting       Expires              Service principal
-09.10.2018 12:46:30  09.10.2018 22:46:30  krbtgt/MYDOMAIN.LOCAL@MYDOMAIN.LOCAL
-        renew until 16.10.2018 12:46:22
+17.10.2018 09:17:18  17.10.2018 19:17:18  krbtgt/MYDOMAIN.LOCAL@MYDOMAIN.LOCAL
+        renew until 24.10.2018 09:17:13, Etype (skey, tkt): aes256-cts-hmac-sha1-96, aes256-cts-hmac-sha1-96 
 ```
+
+## Keytab
+
+If you don't want to get a ticket manually by `kinit` you can use a keytab.
+
+### Create keytab
+
+Start the tool `ktutil` and enter the following commands:
+
+```
+addent -password -p mylogon@MYDOMAIN.LOCAL -k 1 -e aes256-cts-hmac-sha1-96
+wkt mylogon.keytab
+q
+```
+
+List the content of your keytab with `klist -k mylogon.keytab -e`:
+
+```
+Keytab name: FILE:mylogon.keytab
+KVNO Principal
+---- --------------------------------------------------------------------------
+   1 mylogon@MYDOMAIN.LOCAL (aes256-cts-hmac-sha1-96) 
+```
+
+Now you can use `kinit` to get the ticket without password but a keytab file:
+
+```
+kinit mylogon@MYDOMAIN.LOCAL -k -t mylogon.keytab
+```
+
+You can see the ticket details with `klist -e` again:
+
+```
+Ticket cache: FILE:/tmp/ktticket
+Default principal: mylogon@MYDOMAIN.LOCAL
+
+Valid starting       Expires              Service principal
+17.10.2018 09:37:32  17.10.2018 19:37:32  krbtgt/MYDOMAIN.LOCAL@MYDOMAIN.LOCAL
+        renew until 24.10.2018 09:37:32, Etype (skey, tkt): aes256-cts-hmac-sha1-96, aes256-cts-hmac-sha1-96 
+```
+
+
+## Start program
+
+Now start your IDE from this shell and run the gradle task runOsKerberos. The program uses now your existing ticket to authenticate against MS SQL server.
