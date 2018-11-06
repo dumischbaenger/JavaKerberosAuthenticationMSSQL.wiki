@@ -10,7 +10,7 @@ The first thing you have to ensure is that your MSSQL server is proper configure
 
 Install the JCE Unlimited Strength Jurisdiction Policy Files in your Java directory. This is necessary to use stronger Kerberos encryption types. In my case AD offered me _aes256-cts-hmac-sha1-96_ that was not compatible with Java 8 without this Java add-on.
 
-If you just want to *test* something you can perhabs use a historical encryption type like _RC4-HMAC_. 
+If you just want to *test* something you can perhaps use a historical encryption type like _RC4-HMAC_. 
 
 # Driver versions
 
